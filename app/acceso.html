@@ -71,7 +71,7 @@ document.getElementById('ver').addEventListener('click',e=>{const pw=document.ge
 document.getElementById('f').addEventListener('submit',async e=>{
   e.preventDefault();const b=document.getElementById('b'),er=document.getElementById('e'),t=b.querySelector('span');
   b.disabled=true;t.textContent='Abriendo…';er.textContent='';
-  try{const h=await abrir(document.getElementById('pw').value);document.body.classList.add('sale');await new Promise(r=>setTimeout(r,280));document.open();document.write(h);document.close();}
+  try{const h=await abrir(document.getElementById('pw').value);try{sessionStorage.setItem('pfk',document.getElementById('pw').value);}catch(_){}document.body.classList.add('sale');await new Promise(r=>setTimeout(r,280));document.open();document.write(h);document.close();}
   catch(x){er.textContent=crypto.subtle?'Contraseña incorrecta.':'Este navegador no permite abrirlo: usa Chrome o Edge actualizado.';b.disabled=false;t.textContent='Entrar';const f=document.getElementById('f');f.classList.remove('sh');void f.offsetWidth;f.classList.add('sh');}
 });
 }
