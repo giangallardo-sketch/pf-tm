@@ -1,5 +1,5 @@
 // Generador PF semanal: archivos de la app sin internet + recibir el Excel compartido (Android)
-const C = 'pf-app-v1', ARCH = ['./', 'index.html', 'plantilla.html', 'acceso.html', 'xlsx.full.min.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+const C = 'pf-app-v2', ARCH = ['./', 'index.html', 'plantilla.html', 'acceso.html', 'xlsx.full.min.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'inter.woff2', 'jbm.woff2'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(ARCH)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('pf-app-') && k !== C).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
