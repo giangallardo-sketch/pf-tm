@@ -1,0 +1,20 @@
+{
+  "name": "Generador PF semanal · CCP",
+  "short_name": "PF semanal",
+  "description": "Del Excel del IP al dashboard PF con clave, desde el celular.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#070B14",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "share_target": {
+    "action": "./recibir",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {"files": [{"name": "excel", "accept": [".xlsm", ".xlsx", "application/vnd.ms-excel.sheet.macroEnabled.12", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.ms-excel", "application/octet-stream"]}]}
+  }
+}
